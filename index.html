@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Form IDs for every spawnable item in Starfield and its add-ons, with copyable player.additem commands.">
 <style>
-/* House style kit (SiteStyle, 2026-11-29): the menu, panels, What's new and footer; then this page's own rules. */
+/* House style (2026-11-29): the menu, panels, What's new and footer; then this page's own rules. */
 :root {
   --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
   --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
@@ -239,7 +239,7 @@ td small { color: var(--muted); font-size: 12px; }
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Starfield 1.16.244.0 &middot; base game + add-ons &middot; 6,019 items &middot; built 2026-11-29 16:46 UTC</p>
+  <p class="eyebrow">Starfield 1.16.244.0 &middot; base game + add-ons &middot; 6,019 items &middot; built 2026-11-29 17:03 UTC</p>
   <h1>Starfield Item IDs</h1>
   <p class="lede">This page gives the FormID of every item you can spawn with the console: weapons, spacesuits, apparel, ammo, aid, food, resources, books, keys and mods,
   from the base game, Shattered Space, Terran Armada, Free Lanes, Trackers Alliance and Watchtower. The list is read straight from the game files. Click an ID or command to copy it.</p>
@@ -718,9 +718,8 @@ td small { color: var(--muted); font-size: 12px; }
 })();
 </script>
 <script>
-/* SiteStyle house kit: spy.js (2026-11-29)
-   Lights the menu link of the section in view. This is the Development Hub's script (StarfieldEssentialsHub\build.py,
-   SPY, hub 0e274e3, after five code-review rounds) made generic. Inline it in a <script> at the end of <body>;
+/* Menu highlight (2026-11-29)
+   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
    it has no dependencies and changes nothing but the links' "active" class and aria-current.
 
    Settings, as attributes on the menu element (all optional):
