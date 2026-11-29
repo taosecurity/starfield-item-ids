@@ -7,60 +7,109 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Form IDs for every spawnable item in Starfield and its add-ons, with copyable player.additem commands.">
 <style>
-/* Layout: dark left menu of categories + one wide column; sticky search bar over one table per category.
-   Same tokens as the Starfield Console Commands page and the DD / Testing Notes family. */
+/* House style kit (SiteStyle, 2026-11-29): the menu, panels, What's new and footer; then this page's own rules. */
 :root {
-  --bg: #f6f7f9; --surface: #ffffff; --panel2: #f0f2f5; --fg: #1c2230; --muted: #5d6678; --line: #dde1e8;
-  --accent: #3b5bdb; --accent-soft: #e6ebfb; --mark: #fff1a8; --warn: #8a5a00; --warn-soft: #fff4d6;
-  --side: #151a26; --side-text: #c9cfdb; --side-muted: #7f889b;
-  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  /* category panels: each section sets --h (hue); these set the pastel recipe (same as the Console Commands page) */
-  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%; --tint-dot-l: 72%;
+  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
+  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
+  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #10131a; --surface: #181c25; --panel2: #1f2430; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240;
-  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; --tint-dot-l: 62%;
-  --accent: #8ea6ff; --accent-soft: #232b45; --mark: #5a4b12; --warn: #f0c56a; --warn-soft: #3a2f12;
-  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; color-scheme: dark } }
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #10131a; --surface: #181c25; --panel2: #1f2430; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240;
-  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; --tint-dot-l: 62%;
-  --accent: #8ea6ff; --accent-soft: #232b45; --mark: #5a4b12; --warn: #f0c56a; --warn-soft: #3a2f12;
-  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; color-scheme: dark }
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-.layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; align-items: start; }
-.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text); font-size: 14px;
-  padding-block: 18px; padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: 8px; }
-.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
-.toc li.gap { margin-top: 10px; }
-.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 6px; color: var(--side-text); text-decoration: none; line-height: 1.3; }
-.toc a span { color: var(--side-muted); font: 12px var(--mono); font-variant-numeric: tabular-nums; }
-.toc a .lbl { display: flex; align-items: center; gap: 8px; color: inherit; font: inherit; }
-.toc a.edge { border-radius: 4px; box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
-section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
-  border-radius: 14px; padding: 16px; }
-section.cat th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
-section.cat .frame { border-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
-.toc a:hover { background: rgba(255,255,255,.07); color: #fff; }
-.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
-.toc a.none { opacity: .45; }
-.toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
-  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
 h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
 h1 { font-size: 26px; font-weight: 650; }
-h2 { font-size: 20px; font-weight: 650; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-h2 small { font: 13px var(--mono); color: var(--muted); font-weight: 400; }
+h2 { font-size: 21px; font-weight: 650; line-height: 1.3; }
 p { margin: 0; }
-header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 76px; }
-/* "header, section { display: grid }" beats the hidden attribute: without this, empty groups stay on screen while searching */
-[hidden] { display: none !important; }
+li::marker { color: var(--muted); }
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
+.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
+  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
+.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+.toc li.gap { margin-top: 10px; }
+.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--side-muted); line-height: 1.3; }
+.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
+  text-decoration: none; font-size: 14px; line-height: 1.3; }
+.toc a.sub { padding-left: 20px; }
+.toc a span { color: var(--side-muted); font: 12px var(--mono); }
+.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
+.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc a.active:hover { background: rgba(255,255,255,.18); }
+.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
+.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
+main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
+  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
+header p { color: var(--muted); }
 .eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
-.lede { font-size: 16px; color: var(--muted); max-width: 64rem; }
-.byline { font-size: 14px; color: var(--muted); }
+.lede { font-size: 16px; }
+.byline { font-size: 14px; }
+section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
+  border-radius: 14px; padding: 16px 18px 18px; }
+section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat th, section.cat td { border-bottom-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat thead th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat code, section.cat pre { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat pre code { background: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid hsl(var(--h) 60% 62%);
+  border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+section.news { --h: 25; }
+footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .toc { position: static; height: auto; padding: 14px 16px; }
+  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .toc li.gap { margin-top: 0; }
+  .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
+  .toc a.sub { padding-left: 10px; }
+  h1 { font-size: 28px; }
+  section.cat { padding: 14px 12px 16px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* page extras that sit outside the kit: the old tokens the pages still use */
+:root { --accent-soft: #e6ebfb; --mark: #fff1a8; --warn: #8a5a00; --warn-soft: #fff4d6; --tint-dot-l: 72%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent-soft: #232b45; --mark: #5a4b12; --warn: #f0c56a; --warn-soft: #3a2f12; --tint-dot-l: 62%; } }
+:root[data-theme="dark"] { --accent-soft: #232b45; --mark: #5a4b12; --warn: #f0c56a; --warn-soft: #3a2f12; --tint-dot-l: 62%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+header, section { scroll-margin-top: 76px; }
+h2 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.lede { font-size: 16px; color: var(--muted); }
+.about { display: grid; gap: 10px; }
+.kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 12px; }
+.toc a .lbl { display: flex; align-items: center; gap: 8px; color: inherit; font: inherit; }
+.toc a span { font-variant-numeric: tabular-nums; }
+.toc a.none { opacity: .45; }
+details.fold { min-width: 0; }
+.bar input[type=search] { flex: 1 1 18rem; min-width: 0; font: 15px var(--body); color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
+/* folds inside a house panel: the heading gets the panel's underline */
+section.cat > details.fold > summary { display: flex; padding: 0 0 6px; margin-bottom: 12px; border-radius: 0;
+  border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat > details.fold:not([open]) > summary { margin-bottom: 0; }
+section.cat .frame { border-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat .kind code, section.cat .kind kbd { background: var(--panel2); }
+section.cat ul.big { padding: 0; gap: 4px; }
+/* this page's own rules */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.toc a .lbl { display: flex; align-items: center; gap: 8px; color: inherit; font: inherit; }
+section.topic { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
+  border-radius: 14px; padding: 16px; }
+section.topic th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.topic .frame { border-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+.toc a.none { opacity: .45; }
+h2 small { font: 13px var(--mono); color: var(--muted); font-weight: 400; }
 .fold > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: baseline; gap: 10px; margin-bottom: 12px;
   border-radius: 6px; padding: 2px 4px; }
 .fold > summary::-webkit-details-marker { display: none; }
@@ -69,7 +118,6 @@ header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 76p
 .fold:not([open]) > summary { margin-bottom: 0; }
 .fold > summary:focus-visible { outline: 2px solid var(--accent); }
 .ovhint { font-size: 12.5px; font-weight: 400; color: var(--muted); }
-.kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 12px; max-width: 76rem; }
 .kind { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 8px; align-content: start; }
 .kind[style*="--h"] { border-top: 5px solid hsl(var(--h) 65% var(--tint-dot-l)); }
 .kind h3 { font-size: 15px; font-weight: 650; }
@@ -82,14 +130,11 @@ header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 76p
 .big .bar-i { display: block; height: 100%; background: var(--accent); border-radius: 4px; min-width: 2px; }
 .big .n { font: 13px var(--mono); text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
 code, kbd { font: 13px var(--mono); background: var(--panel2); padding: 1px 4px; border-radius: 4px; }
-a { color: var(--accent); }
 .bar { --h: 202; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
   background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
   border-top: 5px solid hsl(var(--h) 65% var(--tint-dot-l)); border-radius: 12px; padding: 12px 14px;
   box-shadow: 0 6px 16px -10px rgba(0,0,0,.45);
   display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
-.bar input[type=search] { flex: 1 1 18rem; min-width: 0; font: 15px var(--body); color: var(--fg); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
 .bar input[type=search]:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
 /* search box + Clear button stay on one line, the button right of the box */
 .bar .qwrap { flex: 1 1 18rem; min-width: 0; display: flex; gap: 8px; align-items: stretch; }
@@ -102,7 +147,12 @@ a { color: var(--accent); }
 .count { font: 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .frame { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 table { border-collapse: collapse; width: 100%; min-width: 760px; table-layout: fixed; font-size: 14px; }
-col.c-name { width: 22%; } col.c-id { width: 15%; } col.c-cmd { width: 23%; } col.c-kind { width: 11%; } col.c-src { width: 11%; } col.c-ed { width: 18%; }
+col.c-name { width: 22%; }
+col.c-id { width: 15%; }
+col.c-cmd { width: 23%; }
+col.c-kind { width: 11%; }
+col.c-src { width: 11%; }
+col.c-ed { width: 18%; }
 th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 th { font-weight: 600; font-size: 13px; background: var(--panel2); }
 th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 13px; }
@@ -116,17 +166,15 @@ td.eg em { font-family: var(--body); }
 .tag.inside { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-soft); }
 mark { background: var(--mark); color: inherit; border-radius: 2px; }
 table.cmds { min-width: 680px; }
-col.k-type { width: 18%; } col.k-cmd { width: 40%; } col.k-eg { width: 18%; } col.k-note { width: 24%; }
+col.k-type { width: 18%; }
+col.k-cmd { width: 40%; }
+col.k-eg { width: 18%; }
+col.k-note { width: 24%; }
 .cmdlist { display: flex; flex-wrap: wrap; gap: 4px 8px; }
 .cmdlist a, .cmdlist code { font: 13px var(--mono); }
 .typelist { display: flex; flex-wrap: wrap; gap: 2px 8px; font: 600 13px var(--mono); }
 .typelist a { text-decoration: none; }
-.about { display: grid; gap: 10px; max-width: 64rem; }
 .about ul { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
-footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
-/* Item IDs page additions */
-/* a grid child sizes to its content unless told otherwise: without this the fold-away boxes push the page wider than a phone */
-details.fold { min-width: 0; }
 table { min-width: 900px; }
 table.lo { min-width: 640px; }
 td.id, td.cmd { font: 13px var(--mono); }
@@ -148,7 +196,7 @@ input.pfx.bad { border-color: #c92a2a; box-shadow: 0 0 0 3px #c92a2a55; }
 .pfxcell { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .pfxcell::before { content: "✎"; color: var(--accent); font-size: 15px; }
 /* Main game / add-on sub-heading rows inside each group's table */
-section.cat tr.sub th { background: hsl(var(--h) var(--tint-th-s) calc(var(--tint-th-l) - 6%)); font-size: 14px; font-weight: 650;
+section.topic tr.sub th { background: hsl(var(--h) var(--tint-th-s) calc(var(--tint-th-l) - 6%)); font-size: 14px; font-weight: 650;
   padding-top: 10px; border-top: 2px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
 tr.sub th small { font: 12px var(--mono); color: var(--muted); font-weight: 400; margin-left: 6px; }
 .about ol { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
@@ -161,23 +209,16 @@ td small { color: var(--muted); font-size: 12px; }
 .btn:hover { background: var(--accent-soft); }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 20; background: var(--fg); color: var(--bg);
   font: 13px var(--mono); padding: 8px 14px; border-radius: 8px; box-shadow: 0 6px 16px -6px rgba(0,0,0,.5); max-width: calc(100vw - 32px); overflow-wrap: anywhere; }
-@media (max-width: 860px) {
-  .layout { display: block; }
-  .toc { position: static; height: auto; padding: 10px 16px; }
-  .toc ul { display: flex; flex-wrap: wrap; gap: 2px; }
-  .toc li.gap { margin-top: 0; }
-}
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Sections"><ul>
+<nav class="toc" aria-label="Sections" data-spy-line="100"><ul>
   <li><a href="#top">Top</a></li>
-  <li><a href="#news">What's new</a></li>
-  <li><a href="#howto">How to use</a></li>
-  <li><a href="#loadorder">Your load order</a></li>
-  <li><a href="#glance">At a glance</a></li>
+  <li><a class="edge" style="--h: 25" href="#news">What's new</a></li>
+  <li><a class="edge" style="--h: 215" href="#howto">How to use</a></li>
+  <li><a class="edge" style="--h: 170" href="#loadorder">Your load order</a></li>
+  <li><a class="edge" style="--h: 260" href="#glance">At a glance</a></li>
   <li class="gap"><a class="edge" style="--h: 45" href="#popular"><b class="lbl">Most popular</b> <span>31</span></a></li>
   <li><a class="edge" style="--h: 182" href="#weapons"><b class="lbl">Weapons</b> <span>127</span></a></li>
   <li><a class="edge" style="--h: 320" href="#spacesuits"><b class="lbl">Spacesuits</b> <span>87</span></a></li>
@@ -193,21 +234,22 @@ td small { color: var(--muted); font-size: 12px; }
   <li><a class="edge" style="--h: 255" href="#keys"><b class="lbl">Keys and keycards</b> <span>359</span></a></li>
   <li><a class="edge" style="--h: 32" href="#weaponmods"><b class="lbl">Weapon mods</b> <span>1,418</span></a></li>
   <li><a class="edge" style="--h: 170" href="#armormods"><b class="lbl">Armor mods</b> <span>213</span></a></li>
-  <li class="gap"><a href="#prefixes">How load order prefixes work</a></li>
-  <li><a href="#about">About this list</a></li>
+  <li class="gap"><a class="edge" style="--h: 330" href="#prefixes">How load order prefixes work</a></li>
+  <li><a class="edge" style="--h: 100" href="#about">About this list</a></li>
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Starfield 1.16.244.0 &middot; base game + add-ons &middot; 6,019 items &middot; built 2026-11-21 22:02 UTC</p>
+  <p class="eyebrow">Starfield 1.16.244.0 &middot; base game + add-ons &middot; 6,019 items &middot; built 2026-11-29 16:46 UTC</p>
   <h1>Starfield Item IDs</h1>
   <p class="lede">This page gives the FormID of every item you can spawn with the console: weapons, spacesuits, apparel, ammo, aid, food, resources, books, keys and mods,
   from the base game, Shattered Space, Terran Armada, Free Lanes, Trackers Alliance and Watchtower. The list is read straight from the game files. Click an ID or command to copy it.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
   <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
 </header>
-<section id="news" class="about">
+<section id="news" class="cat news" style="--h: 25">
   <h2>What's new</h2>
   <ul>
+    <li><strong>2026-11-29.</strong> The page now has the same look as the other Richard Presents pages: the same menu, What's new panel, section panels and footer.</li>
     <li><strong>2026-11-21.</strong> Your load order now remembers only the prefixes you changed, so a later fix to a default prefix reaches you. A saved prefix that isn't valid is ignored, and the page says so when a copy fails.</li>
     <li><strong>2026-11-09.</strong> A Clear button next to the search box empties it in one click, and groups with no matches are hidden while you search.</li>
     <li><strong>2026-11-08.</strong> When you copy a command, the page shows it before and after a plugin prefix change, and explains how to tell a wrong prefix from an out-of-date list.</li>
@@ -221,7 +263,7 @@ td small { color: var(--muted); font-size: 12px; }
   <span class="count" id="count"></span>
 </div>
 <p class="lede" id="nomatch" hidden>No items match. Try a shorter word, or clear the search.</p>
-<section id="howto" aria-label="How to use">
+<section id="howto" class="cat" style="--h: 215" aria-label="How to use">
   <details class="fold" data-key="sfid-howto" data-what="the How to use boxes" open>
   <summary><h2>How to use</h2> <span class="ovhint">click to hide</span></summary>
   <div class="kinds">
@@ -252,10 +294,10 @@ td small { color: var(--muted); font-size: 12px; }
   </div>
   </details>
 </section>
-<section id="loadorder" aria-label="Your load order">
+<section id="loadorder" class="cat" style="--h: 170" aria-label="Your load order">
   <details class="fold" data-key="sfid-loadorder" data-what="the load order prefixes" open>
   <summary><h2>Your load order</h2> <span class="ovhint">click to hide</span></summary>
-  <div class="about" style="max-width:none">
+  <div class="about">
   <p>Add-on item IDs start with a prefix that depends on where the add-on loads in your game. The default prefixes assume the add-ons load in the game's built-in order with nothing else in between.
   Watchtower and Trackers Alliance load from your plugin list, so mods placed above them change their prefix.
   <a href="#prefixes">How load order prefixes work</a> explains it step by step.</p>
@@ -269,7 +311,7 @@ td small { color: var(--muted); font-size: 12px; }
   </div>
   </details>
 </section>
-<section id="glance" aria-label="At a glance">
+<section id="glance" class="cat" style="--h: 260" aria-label="At a glance">
   <details class="fold" data-key="sfid-glance" data-what="the At a glance boxes" open>
   <summary><h2>At a glance</h2> <span class="ovhint">click to hide</span></summary>
   <div class="kinds">
@@ -307,7 +349,7 @@ td small { color: var(--muted); font-size: 12px; }
   </div>
   </details>
 </section>
-<section id="popular" class="cat" style="--h: 45">
+<section id="popular" class="topic" style="--h: 45">
   <h2>Most popular <small></small></h2>
   <p class="lede">These are hand-picked: the things people spawn most. Each one also appears in its own group below.</p>
   <div class="frame"><table>
@@ -316,7 +358,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="weapons" class="cat" style="--h: 182">
+<section id="weapons" class="topic" style="--h: 182">
   <h2>Weapons <small></small></h2>
   <p class="lede">This group holds guns, melee weapons, grenades and mines you can carry. Ship weapons and creature attacks are left out.</p>
   <div class="frame"><table>
@@ -325,7 +367,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="spacesuits" class="cat" style="--h: 320">
+<section id="spacesuits" class="topic" style="--h: 320">
   <h2>Spacesuits <small></small></h2>
   <p class="lede">These are spacesuit bodies. Helmets and boost packs are separate items, in the next two groups.</p>
   <div class="frame"><table>
@@ -334,7 +376,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="helmets" class="cat" style="--h: 98">
+<section id="helmets" class="topic" style="--h: 98">
   <h2>Helmets <small></small></h2>
   <p class="lede">These are space helmets.</p>
   <div class="frame"><table>
@@ -343,7 +385,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="packs" class="cat" style="--h: 235">
+<section id="packs" class="topic" style="--h: 235">
   <h2>Boost packs <small></small></h2>
   <p class="lede">These are boost packs (the game files call them backpacks).</p>
   <div class="frame"><table>
@@ -352,7 +394,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="apparel" class="cat" style="--h: 12">
+<section id="apparel" class="topic" style="--h: 12">
   <h2>Apparel <small></small></h2>
   <p class="lede">This group holds clothes, hats and other headwear, and Watchtower&#x27;s cyberamps. You can wear them under a spacesuit or on their own.</p>
   <div class="frame"><table>
@@ -361,7 +403,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="ammo" class="cat" style="--h: 150">
+<section id="ammo" class="topic" style="--h: 150">
   <h2>Ammo <small></small></h2>
   <p class="lede">This is ammunition for hand weapons. Ship ammo is left out.</p>
   <div class="frame"><table>
@@ -370,7 +412,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="aid" class="cat" style="--h: 288">
+<section id="aid" class="topic" style="--h: 288">
   <h2>Aid and medicine <small></small></h2>
   <p class="lede">This group holds med packs, chems and treatments for afflictions.</p>
   <div class="frame"><table>
@@ -379,7 +421,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="food" class="cat" style="--h: 65">
+<section id="food" class="topic" style="--h: 65">
   <h2>Food and drink <small></small></h2>
   <p class="lede">This group holds food and drink, including cooked dishes.</p>
   <div class="frame"><table>
@@ -388,7 +430,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="resources" class="cat" style="--h: 202">
+<section id="resources" class="topic" style="--h: 202">
   <h2>Resources <small></small></h2>
   <p class="lede">These are crafting resources: minerals, gases, liquids, organics and manufactured parts.</p>
   <div class="frame"><table>
@@ -397,7 +439,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="misc" class="cat" style="--h: 340">
+<section id="misc" class="topic" style="--h: 340">
   <h2>Misc items and valuables <small></small></h2>
   <p class="lede">This group holds credits, digipicks, contraband, artifacts, mission cargo, and the junk and valuables you can pick up and sell.</p>
   <div class="frame"><table>
@@ -406,7 +448,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="books" class="cat" style="--h: 118">
+<section id="books" class="topic" style="--h: 118">
   <h2>Books and slates <small></small></h2>
   <p class="lede">This group holds skill magazines, books, notes and data slates. Many slates start or advance quests, so spawning them can trigger quest updates.</p>
   <div class="frame"><table>
@@ -415,7 +457,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="keys" class="cat" style="--h: 255">
+<section id="keys" class="topic" style="--h: 255">
   <h2>Keys and keycards <small></small></h2>
   <p class="lede">This group holds keys, keycards and passwords. Spawning one can skip or break the quest it belongs to; use them for testing.</p>
   <div class="frame"><table>
@@ -424,7 +466,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="weaponmods" class="cat" style="--h: 32">
+<section id="weaponmods" class="topic" style="--h: 32">
   <h2>Weapon mods <small></small></h2>
   <p class="lede">This group holds weapon attachments and legendary effects. These use amod, not additem: see How to use.</p>
   <div class="frame"><table>
@@ -433,7 +475,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="armormods" class="cat" style="--h: 170">
+<section id="armormods" class="topic" style="--h: 170">
   <h2>Armor mods <small></small></h2>
   <p class="lede">This group holds armor and clothing mods and legendary effects. These use amod, not additem: see How to use.</p>
   <div class="frame"><table>
@@ -442,7 +484,7 @@ td small { color: var(--muted); font-size: 12px; }
     <tbody></tbody>
   </table></div>
 </section>
-<section id="prefixes" class="about">
+<section id="prefixes" class="cat about" style="--h: 330">
   <h2>How load order prefixes work</h2>
   <h3>Why add-on IDs differ between players</h3>
   <p>A Form ID has two parts: a <strong>prefix</strong> that says which file the item comes from, and the item's <strong>own number</strong> inside that file.
@@ -488,7 +530,7 @@ td small { color: var(--muted); font-size: 12px; }
     <li>Your load order changes when you add or remove mods. After a big change, a quick <code>help</code> check on one item from each add-on keeps the page in step with your game.</li>
   </ul>
 </section>
-<section id="about" class="about">
+<section id="about" class="cat about" style="--h: 100">
   <h2>About this list</h2>
   <ul>
     <li>This list was read from the Steam copies of the official game files for Starfield 1.16.244.0: <code>Starfield.esm</code>, <code>ShatteredSpace.esm</code>, <code>SFBGS050.esm</code> (Terran Armada),
@@ -502,7 +544,8 @@ td small { color: var(--muted); font-size: 12px; }
 </section>
 <footer>
   <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
-  <p>This is an unofficial list, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. Item names are the game's own.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. Item names are the game's own.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-item-ids" target="_blank" rel="noopener">github.com/taosecurity/starfield-item-ids</a>.</p>
 </footer>
 </main>
 </div>
@@ -656,20 +699,7 @@ td small { color: var(--muted); font-size: 12px; }
     defaults(); try { localStorage.removeItem(KEY); } catch (err) {} drawLo(); render();
   });
   drawLo();
-  // menu highlight
-  if ('IntersectionObserver' in window) {
-    var links = {}; document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (en.isIntersecting && links[en.target.id]) {
-          Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
-          links[en.target.id].classList.add('active');
-        }
-      });
-    }, { rootMargin: '-80px 0px -70% 0px' });
-    document.querySelectorAll('main > header, main > section').forEach(function (s) { io.observe(s); });
-  }
-  // fold-away boxes, remembered in this browser
+  // fold-away boxes (the menu highlight is the house kit's script, below), remembered in this browser
   document.querySelectorAll('details.fold').forEach(function (d) {
     var hint = d.querySelector('.ovhint');
     function setHint() { hint.textContent = d.open ? 'click to hide' : 'click to show ' + d.dataset.what; }
@@ -685,6 +715,108 @@ td small { color: var(--muted); font-size: 12px; }
     });
   });
   render();
+})();
+</script>
+<script>
+/* SiteStyle house kit: spy.js (2026-11-29)
+   Lights the menu link of the section in view. This is the Development Hub's script (StarfieldEssentialsHub\build.py,
+   SPY, hub 0e274e3, after five code-review rounds) made generic. Inline it in a <script> at the end of <body>;
+   it has no dependencies and changes nothing but the links' "active" class and aria-current.
+
+   Settings, as attributes on the menu element (all optional):
+     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). The hub uses
+                           a.sec so the indented card links never light up.
+     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
+                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
+                           menu click always lights the section it jumped to.
+   The menu element is the first element with a data-spy attribute, or else the first .toc.
+
+   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
+   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
+   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
+   rarely needs it. */
+(function () {
+  'use strict';
+  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function start() {
+    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
+    if (!menu) return;
+    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
+    var line = parseFloat(menu.getAttribute('data-spy-line'));
+    if (!(line >= 0)) line = 100;
+    var found;
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
+
+    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+      var el = document.getElementById(raw);
+      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
+      return el;
+    }
+    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    found.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var t = byId(href.slice(1));
+      if (!t) return;
+      pairs.push({ a: a, t: t });
+      if (targets.indexOf(t) < 0) targets.push(t);
+    });
+    if (!targets.length) return;
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
+
+    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    function shown(t) { return t.getClientRects().length > 0; }
+
+    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
+    // The hash may name the section itself or anything inside it.
+    function hashSection(vis) {
+      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
+      while (el && vis.indexOf(el) < 0) el = el.parentElement;
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
+    }
+
+    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    function update() {
+      queued = false;
+      var vis = targets.filter(shown), cur = null;
+      if (vis.length) {
+        cur = vis[0];
+        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
+        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
+        // is on screen, else the last one. Not when the whole page fits.
+        var h = document.documentElement.scrollHeight;
+        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
+        if (bottom) {
+          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
+          var jumped = hashSection(vis);
+          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
+        }
+      }
+      if (cur === current) return;
+      current = cur;
+      pairs.forEach(function (p) {
+        var on = p.t === cur;
+        p.a.classList.toggle('active', on);
+        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(queue);
+      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
+    }
+    window.houseSpy = { refresh: queue };
+    update();
+  }
 })();
 </script>
 </body>
