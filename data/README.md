@@ -12,9 +12,9 @@ The data was read from Starfield game version 1.16.244.0.
 
 The JSON file is one object with the keys `game_version`, `generated` (the date the files were made), `source` (the page address), `fields` (a one-sentence description of every field) and `rows` (the list of records). The CSV file holds the same rows in UTF-8 with a header row.
 
-A value that does not apply appears as an empty string (or an empty list) in the JSON files and as an empty cell in the CSV files.
+A value that does not apply appears as an empty string (or an empty list) in the JSON file and as an empty cell in the CSV file.
 
-Some text cells start with a plus sign, a minus sign, an equals sign or an at sign. Spreadsheet programs may read such cells as formulas, so import the CSV files with every column set to text, or use the JSON files instead. The data itself is not altered.
+Some text cells start with a plus sign, a minus sign, an equals sign or an at sign. Spreadsheet programs may read such cells as formulas, so import the CSV file with every column set to text, or use the JSON file instead. The data itself is not altered.
 
 ## Every item the page lists
 
