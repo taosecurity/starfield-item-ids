@@ -2,8 +2,6 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent-soft: #232b45; --mark: #5a4b12; --warn: #f0c56a; --warn-soft: #3a2f12; --tint-dot-l: 62%; } }
 :root[data-theme="dark"] { --accent-soft: #232b45; --mark: #5a4b12; --warn: #f0c56a; --warn-soft: #3a2f12; --tint-dot-l: 62%; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-header, section { scroll-margin-top: 126px; }
-@media (max-width: 860px) { header, section { scroll-margin-top: 172px; } }
 h2 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .lede { font-size: 16px; color: var(--muted); }
 .about { display: grid; gap: 10px; }
