@@ -126,7 +126,7 @@
     lo.innerHTML = files.filter(function (f) { return f.n > 0 && !(f.src === 'base'); }).map(function (f) {
       var hint = f.kind === 'medium' ? 'FD + 2 hex digits' : f.kind === 'light' ? 'FE + 3 hex digits' : '2 hex digits';
       return '<tr><td><code>' + esc(f.file) + '</code></td><td>' + esc(f.label) + '</td><td>' + esc(f.kind) + '</td>' +
-        '<td><span class="pfxcell"><input class="pfx' + (prefix[f.file] !== f.def ? ' changed' : '') + '" data-f="' + esc(f.file) + '" value="' + esc(prefix[f.file]) +
+        '<td><span class="pfxcell"><input autocomplete="off" class="pfx' + (prefix[f.file] !== f.def ? ' changed' : '') + '" data-f="' + esc(f.file) + '" value="' + esc(prefix[f.file]) +
         '" maxlength="' + (f.kind === 'medium' ? 4 : f.kind === 'light' ? 5 : 2) +
         '" spellcheck="false" title="Type your prefix and press Enter" aria-label="Prefix for ' + esc(f.file) + ' (editable)"> <small>' + hint +
         (prefix[f.file] !== f.def ? ' &middot; changed (default ' + esc(f.def) + ')' : '') + '</small></span></td>' +
@@ -148,7 +148,7 @@
     defaults(); try { localStorage.removeItem(KEY); } catch (err) {} drawLo(); render();
   });
   drawLo();
-  // fold-away boxes (the menu highlight is the house kit's script, below), remembered in this browser
+  // fold-away boxes (the menu highlight is spy.js), remembered in this browser
   document.querySelectorAll('details.fold').forEach(function (d) {
     var hint = d.querySelector('.ovhint');
     function setHint() { hint.textContent = d.open ? 'click to hide' : 'click to show ' + d.dataset.what; }

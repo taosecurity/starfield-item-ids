@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://taosecurity.github.io/starfield-item-ids/">
 <link rel="stylesheet" href="assets/house.35808e449b.css">
 <link rel="stylesheet" href="assets/kit.bca1a2c808.css">
-<link rel="stylesheet" href="assets/items.ca9d1dcdcd.css">
+<link rel="stylesheet" href="assets/items.4384ecb382.css">
 </head>
 <body>
 <div class="layout">
@@ -60,8 +60,8 @@
 
 <div class="lead"><div class="bar" role="search">
   <span class="qwrap"><input type="search" id="q" placeholder="Search names, IDs, editor IDs (press / to focus)" aria-label="Search items" autocomplete="off"><button type="button" class="qclear" id="qclear" aria-label="Clear the search box">Clear</button></span>
-  <label>From <select id="src"><option value="">Everything</option><option value="base">Main game</option><option value="ss">Shattered Space</option><option value="ta">Terran Armada</option><option value="freelanes">Free Lanes</option><option value="wt">Watchtower</option><option value="tra">Trackers Alliance</option></select></label>
-  <label>Count <input type="number" id="qty" value="1" min="1" max="100000" inputmode="numeric"></label>
+  <label>From <select id="src" autocomplete="off"><option value="">Everything</option><option value="base">Main game</option><option value="ss">Shattered Space</option><option value="ta">Terran Armada</option><option value="freelanes">Free Lanes</option><option value="wt">Watchtower</option><option value="tra">Trackers Alliance</option></select></label>
+  <label>Count <input type="number" id="qty" autocomplete="off" value="1" min="1" max="100000" inputmode="numeric"></label>
   <span class="count" id="count"></span>
 </div>
 <p class="lede" id="nomatch" hidden>No items match. Try a shorter word, or clear the search.</p>
@@ -304,7 +304,7 @@
   (the last 6 digits, or the last 4 for Trackers Alliance items that start with <code>FD</code>):</p>
   <ul>
     <li><strong>If the own number is the same and only the prefix differs</strong> (page <code>04077C43</code>, your game <code>05077C43</code>), your load order differs. Set that add-on's prefix under <a href="#loadorder">Your load order</a>.</li>
-    <li><strong>If the own number differs, or <code>help</code> finds nothing</strong>, the item has changed or moved since this list was made. This page was read from Starfield 1.16.244.0 (shown at the top of the page); if your game is newer, the list may be out of date until it is regenerated.</li>
+    <li><strong>If the own number differs, or <code>help</code> finds nothing</strong>, the item has changed or moved since this list was made. This page was read from Starfield 1.16.244.0; if your game is newer, the list may be out of date until it is regenerated.</li>
     <li>A base game ID (starting <code>00</code>) never depends on load order, so a mismatch there always means a version difference.</li>
   </ul>
   <h3>Details</h3>
@@ -338,8 +338,8 @@
 </main>
 </div>
 <script src="assets/kit.fe2c1f35d0.js"></script>
-<script src="assets/items.3d6f683537.js"></script>
-<script src="assets/spy.8d2eb3f0ee.js"></script>
-<script src="assets/menu-toggle.649989d7c1.js"></script>
+<script src="assets/items.c1dd5d7803.js"></script>
+<script src="assets/spy.f14335ce44.js"></script>
+<script src="assets/menu-toggle.e253f69054.js"></script>
 </body>
 </html>
