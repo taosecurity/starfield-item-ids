@@ -43,4 +43,4 @@ Only names, FormIDs and Editor IDs are included. No game code or game files are 
 
 ## License
 
-The data is released under the MIT License. The full text is in the LICENSE file at https://github.com/taosecurity/starfield-item-ids/blob/main/LICENSE.
+The page code is under the MIT License; the full text is in the LICENSE file at https://github.com/taosecurity/starfield-item-ids/blob/main/LICENSE. Starfield and its names, text and data belong to their owners.
