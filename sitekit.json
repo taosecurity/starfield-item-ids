@@ -9,6 +9,12 @@
   "spy.js": "assets/spy.4c040438c5.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
+ "facts": {
+  "counts": [
+   "6,019 items"
+  ],
+  "game": "1.16.244"
+ },
  "files": [
   ".nojekyll",
   "assets/house.1b1444414a.css",
@@ -20,12 +26,12 @@
   "assets/spy.4c040438c5.js",
   "index.html"
  ],
- "fingerprint": "sha256:e6806f49589c6ceeaeaa7a94a16106ac075ef1ec008bc0d49f1d5b3459ec25ab",
+ "fingerprint": "sha256:7dad629f3a3a55c196ba2676b3c6b71f0103d08bbd7e7b2de7f8a12f2cbd7d42",
  "kit": "1",
  "pages": {
   "index.html": {
-   "date": "2026-12-21",
-   "hash": "b0a2c4b7fe2742f3c6fd27ab92ee2549693ffd8db60372dfe8904f0a4c129994"
+   "date": "2026-12-24",
+   "hash": "3497445bb6a987bfd97ec229eb197c382e6a1989bd315016e1f91530fee30a38"
   }
  },
  "schema": 1
